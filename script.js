@@ -1,18 +1,3 @@
-// The silent wall at the top: plays only when on screen, and never if the visitor asked for less motion.
-const wall = document.getElementById('wall'), still = document.getElementById('still');
-const wide = matchMedia('(min-width: 62.01rem)');
-const pick = () => { wall.src = wide.matches ? 'video/wall-tall.mp4' : 'video/wall.mp4'; };
-pick(); wide.addEventListener('change', () => { pick(); run(); });
-let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData), seen = false;
-const run = () => {
-  wanted && seen ? wall.play().catch(() => { wanted = false; run(); }) : wall.pause();
-  still.textContent = wanted ? 'Pause' : 'Play';
-  still.setAttribute('aria-label', (wanted ? 'Pause' : 'Play') + ' the moving pictures');
-};
-still.hidden = false;
-still.addEventListener('click', () => { wanted = !wanted; run(); });
-new IntersectionObserver(l => { seen = l[0].isIntersecting; run(); }).observe(wall);
-
 // Starting one video pauses the others.
 const films = [...document.querySelectorAll('video[controls]')];
 films.forEach(v => v.addEventListener('play', () => films.forEach(o => o !== v && o.pause())));
