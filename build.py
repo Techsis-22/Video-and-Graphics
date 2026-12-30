@@ -86,7 +86,7 @@ page = f'''<!DOCTYPE html>
 <div class="ask"><h2>Work with me</h2><p class="lead">I make short promos and social graphics, and I edit long videos too.</p>
 <p class="did">I took a nine-minute teaching episode from raw footage to the finished file, with chapters, captions, cutaways and sound. I am also a data analyst, and that work has <a href="{DATA}">its own portfolio</a>.</p>
 <p class="actions"><a class="button light" href="mailto:{MAIL}">Email me</a><a class="button quiet" href="https://www.linkedin.com/in/joyjacob22">Message me on LinkedIn</a></p>
-<div class="ways"><a href="mailto:{MAIL}"><span>Email</span>{MAIL}</a><a href="https://www.linkedin.com/in/joyjacob22"><span>LinkedIn</span>joyjacob22</a></div></div></div></footer>
+<div class="ways"><a href="mailto:{MAIL}"><span>Email</span>{MAIL}</a><a href="https://www.linkedin.com/in/joyjacob22"><span>LinkedIn</span>Joy Jacob</a></div></div></div></footer>
 <script src="script.js"></script></body></html>
 '''
 low = page.lower()
